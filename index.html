@@ -1,0 +1,5 @@
+function stopSpeech() {
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+}
