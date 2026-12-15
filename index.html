@@ -1,289 +1,1412 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#070d17">
-  <title>MY ASSISTANT 2.2</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body { background: #070d17; color: #e6f4ff; padding: 18px 14px 40px; }
-    .header { text-align: center; padding-bottom: 14px; border-bottom: 1px solid #12324a; }
-    .header h1 { color: #19e6ff; font-size: 28px; letter-spacing: 2px; text-shadow: 0 0 14px rgba(25,230,255,.45); }
-    .header p { color: #8faec7; font-size: 11px; letter-spacing: 1.5px; margin-top: 6px; }
-    .orb-wrap { display: flex; flex-direction: column; align-items: center; margin: 26px 0 22px; }
-    .orb {
-      width: 150px; height: 150px; border-radius: 50%; border: 3px solid #19e6ff;
-      background: #081322; box-shadow: 0 0 28px rgba(25,230,255,.35);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 38px; font-weight: 700; color: #19e6ff; cursor: pointer; transition: .3s;
-    }
-    .orb.listening {
-      border-color: #00ff88; box-shadow: 0 0 35px rgba(0,255,136,.6);
-      color: #00ff88; animation: pulse 1s infinite alternate;
-    }
-    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.05); } }
-    .status { margin-top: 12px; font-size: 12px; color: #19e6ff; letter-spacing: 1px; text-align: center; }
-    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .card {
-      background: #0b192c; border: 1px solid #163a59; border-radius: 14px;
-      padding: 16px; text-align: center; cursor: pointer; transition: .3s;
-    }
-    .card:active { transform: scale(.98); border-color: #19e6ff; }
-    .card h3 { color: #19e6ff; font-size: 15px; margin-bottom: 5px; }
-    .card p { color: #9db7cc; font-size: 11px; }
-    .chat-box { background: #0b192c; border: 1px solid #163a59; border-radius: 14px; padding: 16px; margin-top: 18px; }
-    .chat-box h2 { color: #19e6ff; font-size: 16px; margin-bottom: 12px; }
-    #chatLog { height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
-    .msg { background: #10243d; padding: 10px 12px; border-radius: 10px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
-    .msg.user { background: #0f3854; border-left: 3px solid #19e6ff; }
-    .input-row { display: flex; gap: 8px; }
-    input[type="text"] {
-      flex: 1; min-width: 0; background: #07111e; border: 1px solid #1e4b70;
-      border-radius: 10px; padding: 12px; color: #fff; font-size: 15px; outline: none;
-    }
-    button { background: #147efb; color: #fff; border: none; border-radius: 10px; padding: 12px 15px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    button:active { opacity: .75; }
-    .controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .stop-btn { background: #b52c40; }
-    .speak-btn { background: #087f70; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(3,8,15,.9); padding: 20px; z-index: 99; align-items: center; justify-content: center; }
-    .modal-inner { background: #0b192c; border: 1px solid #19e6ff; border-radius: 14px; padding: 18px; width: 100%; max-width: 440px; max-height: 80vh; overflow-y: auto; }
-    .modal-inner h3 { color: #19e6ff; margin-bottom: 12px; }
-    .modal-inner p, .modal-inner li { font-size: 13px; color: #cfe6f7; margin-bottom: 8px; overflow-wrap: anywhere; }
-    .modal-inner ul { padding-left: 20px; }
-    .modal-close { margin-top: 12px; width: 100%; }
-    footer { text-align: center; padding: 25px; font-size: 11px; color: #568ca7; }
-    @media(max-width: 360px) { .cards { grid-template-columns: 1fr; } .input-row button { padding: 10px; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>MY ASSISTANT 3.0</title>
+
+<style>
+:root{
+--bg:#07111f;
+--panel:#0d1d31;
+--line:#1c4565;
+--cyan:#20e5ff;
+--text:#e9f7ff;
+--muted:#9ab6ca;
+--green:#00e69a;
+--red:#ff5368;
+--blue:#167cf4;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:radial-gradient(circle at 50% 0,#102a45 0,#07111f 48%);
+color:var(--text);
+font-family:system-ui,sans-serif;
+min-height:100vh;
+padding:16px;
+}
+
+button,input,select{font:inherit}
+
+button{
+border:0;
+border-radius:10px;
+padding:11px 14px;
+background:var(--blue);
+color:white;
+font-weight:700;
+cursor:pointer;
+}
+
+button:disabled{opacity:.45}
+.secondary{background:#24445e}
+.danger{background:#a92e43}
+.success{background:#087e68}
+.small{padding:7px 10px;font-size:12px}
+.hidden{display:none!important}
+
+header{
+max-width:1050px;
+margin:auto;
+text-align:center;
+border-bottom:1px solid var(--line);
+padding:8px 0 16px;
+}
+
+header h1{
+margin:0;
+color:var(--cyan);
+letter-spacing:3px;
+font-size:28px;
+text-shadow:0 0 16px #20e5ff55;
+}
+
+header p{
+color:var(--muted);
+font-size:11px;
+letter-spacing:1.5px;
+}
+
+main{max-width:1050px;margin:auto}
+
+.panel{
+background:#0d1d31ed;
+border:1px solid var(--line);
+border-radius:16px;
+padding:18px;
+margin:14px 0;
+box-shadow:0 12px 35px #0003;
+}
+
+.panel h2,.panel h3{
+color:var(--cyan);
+margin:0 0 12px;
+}
+
+.sub{
+color:var(--muted);
+font-size:13px;
+line-height:1.55;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:12px;
+}
+
+.field{
+display:flex;
+flex-direction:column;
+gap:6px;
+margin:10px 0;
+}
+
+.field label{
+font-size:13px;
+color:#b9d5e8;
+}
+
+.field input,.field select{
+width:100%;
+background:#071522;
+color:white;
+border:1px solid #28516f;
+border-radius:9px;
+padding:12px;
+outline:none;
+}
+
+.row{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+align-items:center;
+}
+
+.row>*{flex:1}
+
+.notice{
+padding:12px;
+border-radius:10px;
+background:#12304a;
+color:#ccecff;
+font-size:13px;
+line-height:1.5;
+margin:10px 0;
+}
+
+.warning{background:#3b2b13;color:#ffe0a3}
+.error{background:#401c28;color:#ffc2cb}
+.successbox{background:#10382f;color:#baffea}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.badge{
+display:inline-block;
+border:1px solid #276080;
+border-radius:30px;
+padding:5px 10px;
+color:var(--cyan);
+font-size:11px;
+}
+
+.tabs{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin:12px 0;
+}
+
+.tabs button{background:#17344e}
+.tabs button.active{background:#087e9c}
+
+.stat{
+background:#102640;
+border:1px solid var(--line);
+border-radius:12px;
+padding:14px;
+}
+
+.stat b{
+display:block;
+color:var(--cyan);
+font-size:22px;
+}
+
+.stat span{
+color:var(--muted);
+font-size:12px;
+}
+
+.list{display:grid;gap:9px}
+
+.item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+background:#102640;
+border:1px solid #1b405d;
+border-radius:11px;
+padding:12px;
+}
+
+.item small{
+display:block;
+color:var(--muted);
+margin-top:3px;
+}
+
+.chatlog{
+height:210px;
+overflow:auto;
+background:#071522;
+border:1px solid var(--line);
+border-radius:10px;
+padding:10px;
+margin-bottom:10px;
+}
+
+.msg{
+background:#102640;
+border-radius:9px;
+padding:9px 11px;
+margin:7px 0;
+font-size:14px;
+overflow-wrap:anywhere;
+}
+
+.msg.user{border-left:3px solid var(--cyan)}
+
+footer{
+text-align:center;
+color:#6389a3;
+font-size:11px;
+padding:18px;
+}
+</style>
 </head>
+
 <body>
-  <div class="header">
-    <h1>MY ASSISTANT</h1>
-    <p>ULTIMATE PERSONAL AI SYSTEM • VERSION 2.2</p>
-  </div>
 
-  <div class="orb-wrap">
-    <div class="orb" id="aiOrb" role="button" tabindex="0" aria-label="Start voice assistant" onclick="startVoice()" onkeydown="if(event.key==='Enter'||event.key===' ') startVoice()">AI</div>
-    <div class="status" id="statusText">● SYSTEM ONLINE</div>
-  </div>
+<header>
+<h1>MY ASSISTANT</h1>
+<p>VERSION 3.0 • ADMIN CONTROL SYSTEM</p>
+</header>
 
-  <div class="cards">
-    <div class="card" onclick="openLab('AI BRAIN', 'Text and Voice Command Engine सक्रिय है। Real AI API अगले चरण में जुड़ेगी।')">
-      <h3>🧠 AI BRAIN</h3><p>Intelligent Assistant</p>
-    </div>
-    <div class="card" onclick="openLab('CYBER LAB', 'Ethical Cybersecurity: Password Safety, 2FA, Phishing Awareness और Authorized Security Audits।')">
-      <h3>🔐 CYBER LAB</h3><p>Ethical Cybersecurity</p>
-    </div>
-    <div class="card" onclick="openLab('CODING LAB', 'HTML, CSS, JavaScript, Debugging और Android Development सहायता।')">
-      <h3>💻 CODING LAB</h3><p>Development Assistant</p>
-    </div>
-    <div class="card" onclick="showMemory()">
-      <h3>💾 MEMORY</h3><p>Saved Notes & Facts</p>
-    </div>
-    <div class="card" onclick="openLab('INTERNET', 'Google Search Launcher उपलब्ध है। Real AI Web Search अगले चरण में जुड़ेगा।')">
-      <h3>🌐 INTERNET</h3><p>Online Information</p>
-    </div>
-    <div class="card" onclick="openLab('AUTOMATION', 'Smart Tasks और Android Automation भविष्य के Development Phase में आएँगे।')">
-      <h3>⚡ AUTOMATION</h3><p>Smart Tasks</p>
-    </div>
-    <div class="card" onclick="openLab('PLUGINS', 'Custom Skills और Plugin System की Architecture भविष्य में विकसित होगी।')">
-      <h3>🧩 PLUGINS</h3><p>Custom Skills</p>
-    </div>
-    <div class="card" onclick="toggleLang()">
-      <h3>⚙️ SETTINGS</h3><p id="langLabel">Voice Language: हिंदी</p>
-    </div>
-  </div>
+<main>
 
-  <div class="chat-box">
-    <h2>💬 TALK TO MY ASSISTANT</h2>
-    <div id="chatLog" aria-live="polite">
-      <div class="msg">Assistant: नमस्ते सर! MY ASSISTANT तैयार है।</div>
-    </div>
-    <div class="input-row">
-      <input type="text" id="userInput" placeholder="हिंदी या English में लिखें..." autocomplete="off" onkeydown="if(event.key==='Enter') handleSend()">
-      <button type="button" onclick="handleSend()">SEND</button>
-    </div>
-    <div class="controls">
-      <button type="button" class="speak-btn" onclick="startVoice()">🎙️ SPEAK</button>
-      <button type="button" class="stop-btn" onclick="stopListening()">⏹ STOP LISTENING</button>
-      <button type="button" class="stop-btn" onclick="stopSpeech()">🔇 STOP VOICE</button>
-      <button type="button" onclick="clearChat()">CLEAR CHAT</button>
-    </div>
-  </div>
+<section id="setupView" class="panel hidden">
 
-  <div class="modal" id="infoModal" onclick="if(event.target===this) closeModal()">
-    <div class="modal-inner">
-      <h3 id="modalTitle">LAB</h3>
-      <div id="modalBody"></div>
-      <button type="button" class="modal-close" onclick="closeModal()">बंद करें</button>
-    </div>
-  </div>
+<h2>👑 First-Time Admin Setup</h2>
 
-  <footer>MY ASSISTANT 2.2 | PERSONAL AI PROJECT</footer>
+<p class="sub">
+पहली बार अपना Admin Account बनाएँ।
+Recovery Code को सुरक्षित जगह लिख लें।
+</p>
 
-  <script>
-    let currentLang = "hi-IN";
-    let recognition = null;
-    let isListening = false;
+<div class="field">
+<label>Admin Username</label>
+<input id="setupUser" autocomplete="username" minlength="3">
+</div>
 
-    const log = document.getElementById("chatLog");
-    const input = document.getElementById("userInput");
-    const status = document.getElementById("statusText");
-    const orb = document.getElementById("aiOrb");
+<div class="field">
+<label>Password (कम से कम 10 अक्षर)</label>
+<input id="setupPass" type="password" autocomplete="new-password">
+</div>
 
-    function addMessage(sender, text, isUser = false) {
-      const div = document.createElement("div");
-      div.className = "msg" + (isUser ? " user" : "");
-      div.textContent = sender + ": " + text;
-      log.appendChild(div);
-      log.scrollTop = log.scrollHeight;
-    }
+<div class="field">
+<label>Security PIN (6 या अधिक अंक)</label>
+<input id="setupPin" type="password" inputmode="numeric">
+</div>
 
-    function getMemories() {
-      try {
-        const data = JSON.parse(localStorage.getItem("my_assistant_mem") || "[]");
-        return Array.isArray(data) ? data : [];
-      } catch (error) {
-        return [];
-      }
-    }
+<button onclick="createAdmin()">CREATE ADMIN ACCOUNT</button>
 
-    function saveMemory(note) {
-      try {
-        const clean = note.trim();
-        if (!clean) return false;
-        const list = getMemories();
-        list.push(clean);
-        localStorage.setItem("my_assistant_mem", JSON.stringify(list));
-        return true;
-      } catch (error) {
-        return false;
-      }
-    }
+<div id="setupMsg"></div>
 
-    function generateReply(raw) {
-      const text = raw.trim();
-      const low = text.toLowerCase();
+<div class="notice warning">
+यह Single-File Browser Demo है।
+वास्तविक Multi-User Security के लिए Server और Database जरूरी हैं।
+</div>
 
-      if (low.startsWith("याद रखो") || low.startsWith("remember")) {
-        const fact = text.replace(/^(याद रखो|remember)\s*/i, "").trim();
-        if (fact && saveMemory(fact)) return "ठीक है सर, मैंने याद रख लिया: " + fact;
-        return "कृपया बताएं कि क्या याद रखना है।";
-      }
-      if (low.includes("मेमोरी") || low.includes("memory")) {
-        const mems = getMemories();
-        return mems.length ? "सेव की गई बातें: " + mems.join(" | ") : "मेमोरी अभी खाली है।";
-      }
-      if (low.includes("समय") || low.includes("time")) {
-        return "अभी समय है " + new Date().toLocaleTimeString("hi-IN");
-      }
-      if (low.includes("तारीख") || low.includes("date")) {
-        return "आज की तारीख है " + new Date().toLocaleDateString("hi-IN");
-      }
-      if (low.startsWith("search ") || low.startsWith("सर्च ") || low.startsWith("खोजो ")) {
-        const q = text.replace(/^(search|सर्च|खोजो)\s+/i, "").trim();
-        if (q) {
-          window.open("https://www.google.com/search?q=" + encodeURIComponent(q), "_blank", "noopener");
-          return "Google पर '" + q + "' खोल रहा हूँ।";
-        }
-      }
-      if (low === "hi" || low === "hello" || low.includes("नमस्ते")) {
-        return "नमस्ते सर! MY ASSISTANT 2.2 तैयार है।";
-      }
-      return "आपने कहा: '" + text + "'।";
-    }
+</section>
 
-    function handleSend() {
-      const val = input.value.trim();
-      if (!val) return;
-      addMessage("You", val, true);
-      input.value = "";
-      const reply = generateReply(val);
-      addMessage("Assistant", reply, false);
-      speakText(reply);
-    }
+<section id="loginView" class="panel hidden">
 
-    function speakText(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = currentLang;
-      window.speechSynthesis.speak(utter);
-    }
+<h2>🔐 Secure Login</h2>
 
-    function stopSpeech() {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    }
+<div class="field">
+<label>Username</label>
+<input id="loginUser" autocomplete="username">
+</div>
 
-    function startVoice() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        status.textContent = "● VOICE NOT SUPPORTED";
-        return;
-      }
-      if (isListening && recognition) return;
+<div class="field">
+<label>Password</label>
+<input id="loginPass" type="password" autocomplete="current-password"
+onkeydown="if(event.key==='Enter')login()">
+</div>
 
-      recognition = new SpeechRec();
-      recognition.lang = currentLang;
-      recognition.interimResults = false;
+<div class="row">
+<button onclick="login()">LOGIN</button>
+<button class="secondary" onclick="guestLogin()" id="guestBtn">
+CONTINUE AS GUEST
+</button>
+</div>
 
-      recognition.onstart = () => {
-        isListening = true;
-        status.textContent = "● LISTENING...";
-        orb.classList.add("listening");
-      };
-      recognition.onresult = (e) => {
-        const spoken = e.results[0][0].transcript;
-        input.value = spoken;
-        handleSend();
-      };
-      recognition.onerror = (e) => {
-        status.textContent = "● MIC ERROR: " + e.error;
-      };
-      recognition.onend = () => {
-        isListening = false;
-        status.textContent = "● SYSTEM ONLINE";
-        orb.classList.remove("listening");
-      };
-      recognition.start();
-    }
+<div id="loginMsg"></div>
 
-    function stopListening() {
-      if (recognition && isListening) recognition.stop();
-      isListening = false;
-      orb.classList.remove("listening");
-      status.textContent = "● SYSTEM ONLINE";
-    }
+<p class="sub">Admin Password भूल गए? Recovery PIN से Reset करें।</p>
 
-    function clearChat() {
-      log.innerHTML = '<div class="msg">Assistant: चैट साफ़ कर दी गई है।</div>';
-    }
+<button class="secondary small" onclick="showRecovery()">
+ADMIN RECOVERY
+</button>
 
-    function openLab(title, desc) {
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = "<p>" + desc + "</p>";
-      document.getElementById("infoModal").style.display = "flex";
-    }
+<div id="recoveryBox" class="hidden">
 
-    function showMemory() {
-      const mems = getMemories();
-      document.getElementById("modalTitle").textContent = "💾 SAVED MEMORY";
-      document.getElementById("modalBody").innerHTML = mems.length
-        ? "<ul>" + mems.map(m => "<li>" + m.replace(/</g, "&lt;") + "</li>").join("") + "</ul>"
-        : "<p>अभी कोई मेमोरी सेव नहीं है। 'याद रखो ...' लिखें।</p>";
-      document.getElementById("infoModal").style.display = "flex";
-    }
+<div class="field">
+<label>Admin Username</label>
+<input id="recUser">
+</div>
 
-    function toggleLang() {
-      currentLang = currentLang === "hi-IN" ? "en-IN" : "hi-IN";
-      document.getElementById("langLabel").textContent =
-        "Voice Language: " + (currentLang === "hi-IN" ? "हिंदी" : "English");
-    }
+<div class="field">
+<label>Recovery PIN</label>
+<input id="recPin" type="password" inputmode="numeric">
+</div>
 
-    function closeModal() {
-      document.getElementById("infoModal").style.display = "none";
-    }
-  </script>
+<div class="field">
+<label>New Password</label>
+<input id="recPass" type="password">
+</div>
+
+<button onclick="recoverAdmin()">RESET ADMIN PASSWORD</button>
+
+<div id="recMsg"></div>
+
+</div>
+</section>
+
+<section id="appView" class="hidden">
+
+<div class="panel">
+
+<div class="topbar">
+
+<div>
+<span class="badge" id="roleBadge">USER</span>
+
+<h2 id="welcome">MY ASSISTANT</h2>
+
+<p class="sub" id="roleHint"></p>
+</div>
+
+<button class="danger" onclick="logout()">LOGOUT</button>
+
+</div>
+</div>
+
+<div id="adminArea" class="panel hidden">
+
+<h2>👑 Admin Control Center</h2>
+
+<div class="grid" id="stats"></div>
+
+<div class="tabs">
+
+<button class="active" onclick="adminTab('users',this)">Users</button>
+
+<button onclick="adminTab('settings',this)">System Settings</button>
+
+<button onclick="adminTab('security',this)">Security & Logs</button>
+
+</div>
+
+<div id="adminUsers">
+
+<h3>User Management</h3>
+
+<div class="grid">
+
+<div class="field">
+<label>New username</label>
+<input id="newUser">
+</div>
+
+<div class="field">
+<label>Temporary password</label>
+<input id="newPass" type="password">
+</div>
+
+</div>
+
+<button onclick="addUser()">CREATE USER</button>
+
+<div id="userMsg"></div>
+
+<div id="userList" class="list" style="margin-top:14px"></div>
+
+</div>
+
+<div id="adminSettings" class="hidden">
+
+<h3>System Settings</h3>
+
+<label class="row">
+<input type="checkbox" id="allowGuest" style="width:auto">
+Guest Mode चालू रखें
+</label>
+
+<div class="field">
+<label>Auto-lock अवधि</label>
+
+<select id="autoLock">
+<option value="0">बंद</option>
+<option value="5">5 मिनट</option>
+<option value="10">10 मिनट</option>
+<option value="15">15 मिनट</option>
+</select>
+</div>
+
+<button onclick="saveSettings()">SAVE SETTINGS</button>
+
+<h3 style="margin-top:22px">Change Admin Password / PIN</h3>
+
+<div class="field">
+<label>Current password</label>
+<input id="curAdminPass" type="password">
+</div>
+
+<div class="field">
+<label>New password</label>
+<input id="changeAdminPass" type="password">
+</div>
+
+<div class="field">
+<label>New recovery PIN</label>
+<input id="changeAdminPin" type="password" inputmode="numeric">
+</div>
+
+<button onclick="changeAdminCredentials()">UPDATE ADMIN SECURITY</button>
+
+<div id="settingsMsg"></div>
+
+</div>
+
+<div id="adminSecurity" class="hidden">
+
+<h3>Security Status</h3>
+
+<div class="notice warning">
+यह Demo वास्तविक Device-Wide Lock या Server-Side Access Control नहीं देता।
+</div>
+
+<button class="danger" onclick="emergencyLock()">
+🔒 EMERGENCY LOCK
+</button>
+
+<button class="secondary" onclick="exportBackup()">
+EXPORT BACKUP
+</button>
+
+<button class="secondary" onclick="document.getElementById('restoreFile').click()">
+RESTORE BACKUP
+</button>
+
+<input id="restoreFile" type="file" accept="application/json"
+class="hidden" onchange="restoreBackup(event)">
+
+<h3 style="margin-top:18px">Activity Log</h3>
+
+<div id="logs" class="list"></div>
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<h2>💬 Talk to MY ASSISTANT</h2>
+
+<div class="chatlog" id="chatLog">
+<div class="msg">Assistant: नमस्ते! आप क्या करना चाहेंगे?</div>
+</div>
+
+<div class="row">
+
+<input id="chatInput"
+placeholder="हिंदी या English में लिखें..."
+style="flex:4;min-width:0;background:#071522;color:white;border:1px solid #28516f;border-radius:9px;padding:12px"
+onkeydown="if(event.key==='Enter')sendChat()">
+
+<button onclick="sendChat()">SEND</button>
+
+</div>
+
+<div class="row" style="margin-top:10px">
+
+<button class="success" onclick="startVoice()">🎙 SPEAK</button>
+
+<button class="secondary" onclick="stopVoice()">STOP MIC</button>
+
+<button class="secondary" onclick="stopSpeech()">STOP VOICE</button>
+
+<button class="secondary" onclick="clearChat()">CLEAR CHAT</button>
+
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="panel">
+<h3>🧠 AI BRAIN</h3>
+<p class="sub">AI API भविष्य में Secure Backend से जोड़ी जाएगी।</p>
+</div>
+
+<div class="panel">
+<h3>💻 CODING LAB</h3>
+<p class="sub">HTML, CSS, JavaScript और Android Development सहायता।</p>
+</div>
+
+<div class="panel">
+<h3>🔐 CYBER LAB</h3>
+<p class="sub">Password Safety, 2FA और Phishing Awareness।</p>
+</div>
+
+<div class="panel">
+<h3>🌐 INTERNET</h3>
+<p class="sub">Google Search Command: search विषय</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+MY ASSISTANT 3.0 • PERSONAL PROJECT • LOCAL DEMO
+</footer>
+
+</main>
+
+<script>
+
+const DBKEY='myassistant_v3_demo_db';
+
+let db=null;
+let session=null;
+let idleTimer=null;
+let recognition=null;
+
+const $=id=>document.getElementById(id);
+
+const enc=new TextEncoder();
+
+function readDB(){
+try{
+return JSON.parse(localStorage.getItem(DBKEY)||'null');
+}catch(e){
+return null;
+}
+}
+
+function writeDB(){
+localStorage.setItem(DBKEY,JSON.stringify(db));
+}
+
+function show(view){
+['setupView','loginView','appView'].forEach(id=>{
+$(id).classList.toggle('hidden',id!==view);
+});
+}
+
+function message(id,text,kind='notice'){
+$(id).innerHTML='';
+let d=document.createElement('div');
+d.className='notice '+kind;
+d.textContent=text;
+$(id).appendChild(d);
+}
+
+function randomSalt(){
+let a=new Uint8Array(16);
+crypto.getRandomValues(a);
+return [...a].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+function hex(buf){
+return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+async function hashPassword(password,salt){
+
+let key=await crypto.subtle.importKey(
+'raw',
+enc.encode(password),
+'PBKDF2',
+false,
+['deriveBits']
+);
+
+let bits=await crypto.subtle.deriveBits({
+name:'PBKDF2',
+salt:enc.encode(salt),
+iterations:180000,
+hash:'SHA-256'
+},key,256);
+
+return hex(bits);
+
+}
+
+async function makeCredential(value){
+
+let salt=randomSalt();
+
+return {
+salt,
+hash:await hashPassword(value,salt)
+};
+
+}
+
+async function verify(value,cred){
+
+return !!cred &&
+await hashPassword(value,cred.salt)===cred.hash;
+
+}
+
+function logEvent(text){
+
+db.logs.unshift({
+text,
+at:new Date().toLocaleString()
+});
+
+db.logs=db.logs.slice(0,80);
+
+writeDB();
+
+}
+
+function init(){
+
+db=readDB();
+
+if(!db||!db.admin){
+show('setupView');
+return;
+}
+
+$('guestBtn').classList.toggle('hidden',!db.settings.allowGuest);
+
+show('loginView');
+
+}
+
+async function createAdmin(){
+
+let u=$('setupUser').value.trim();
+let p=$('setupPass').value;
+let pin=$('setupPin').value;
+
+if(u.length<3||p.length<10||!/^\d{6,}$/.test(pin)){
+
+message(
+'setupMsg',
+'Username कम से कम 3 अक्षर, Password 10 अक्षर और PIN 6 अंक होना चाहिए।',
+'error'
+);
+
+return;
+
+}
+
+if(!crypto.subtle){
+
+message('setupMsg','Secure Crypto उपलब्ध नहीं है। HTTPS या आधुनिक Browser इस्तेमाल करें।','error');
+
+return;
+
+}
+
+let rec=randomSalt()+randomSalt();
+
+db={
+admin:{
+username:u,
+credential:await makeCredential(p),
+pinCredential:await makeCredential(pin)
+},
+users:[],
+settings:{
+allowGuest:true,
+autoLock:0
+},
+logs:[]
+};
+
+db.admin.recoveryCredential=await makeCredential(rec);
+
+writeDB();
+
+logEvent('Initial Admin account created');
+
+message(
+'setupMsg',
+'Admin बन गया! Recovery Code: '+rec+' — इसे सुरक्षित लिख लें।',
+'successbox'
+);
+
+setTimeout(()=>{
+
+$('guestBtn').classList.toggle('hidden',!db.settings.allowGuest);
+
+show('loginView');
+
+},9000);
+
+}
+
+async function login(){
+
+let u=$('loginUser').value.trim();
+let p=$('loginPass').value;
+
+if(!u||!p){
+
+message('loginMsg','Username और Password भरें।','error');
+
+return;
+
+}
+
+if(
+u===db.admin.username &&
+await verify(p,db.admin.credential)
+){
+
+session={
+role:'admin',
+username:u
+};
+
+logEvent('Admin login');
+
+openApp();
+
+return;
+
+}
+
+let user=db.users.find(
+x=>x.username.toLowerCase()===u.toLowerCase()
+);
+
+if(!user||user.blocked||!await verify(p,user.credential)){
+
+message(
+'loginMsg',
+user&&user.blocked?
+'यह Account Admin द्वारा Block किया गया है।':
+'गलत Username या Password।',
+'error'
+);
+
+logEvent('Failed login attempt: '+u);
+
+return;
+
+}
+
+session={
+role:'user',
+username:user.username
+};
+
+logEvent('User login: '+u);
+
+openApp();
+
+}
+
+function guestLogin(){
+
+if(!db.settings.allowGuest)return;
+
+session={
+role:'guest',
+username:'Guest'
+};
+
+openApp();
+
+}
+
+function openApp(){
+
+show('appView');
+
+$('roleBadge').textContent=session.role.toUpperCase();
+
+$('welcome').textContent='नमस्ते, '+session.username;
+
+$('roleHint').textContent=
+session.role==='admin'?
+'आपके पास सभी Admin Controls हैं।':
+session.role==='guest'?
+'Guest Access: सीमित सुविधाएँ।':
+'User Access: सामान्य Assistant सुविधाएँ।';
+
+$('adminArea').classList.toggle('hidden',session.role!=='admin');
+
+if(session.role==='admin')renderAdmin();
+
+resetIdle();
+
+}
+
+function logout(){
+
+stopVoice();
+stopSpeech();
+
+session=null;
+
+clearTimeout(idleTimer);
+
+show('loginView');
+
+$('loginPass').value='';
+
+}
+
+function adminTab(tab,btn){
+
+['users','settings','security'].forEach(x=>{
+
+$('admin'+x[0].toUpperCase()+x.slice(1))
+.classList.toggle('hidden',x!==tab);
+
+});
+
+document.querySelectorAll('.tabs button')
+.forEach(b=>b.classList.remove('active'));
+
+btn.classList.add('active');
+
+if(tab==='security')renderLogs();
+
+}
+
+function renderAdmin(){
+
+$('stats').innerHTML='';
+
+[
+['Users',db.users.length],
+['Blocked',db.users.filter(x=>x.blocked).length],
+['Logs',db.logs.length]
+
+].forEach(([n,v])=>{
+
+let d=document.createElement('div');
+
+d.className='stat';
+
+let b=document.createElement('b');
+b.textContent=v;
+
+let s=document.createElement('span');
+s.textContent=n;
+
+d.append(b,s);
+
+$('stats').append(d);
+
+});
+
+$('allowGuest').checked=db.settings.allowGuest;
+
+$('autoLock').value=String(db.settings.autoLock);
+
+renderUsers();
+
+}
+
+function renderUsers(){
+
+$('userList').innerHTML='';
+
+if(!db.users.length){
+
+$('userList').textContent='अभी कोई User नहीं है।';
+
+return;
+
+}
+
+db.users.forEach(user=>{
+
+let box=document.createElement('div');
+
+box.className='item';
+
+let info=document.createElement('div');
+
+let strong=document.createElement('b');
+strong.textContent=user.username;
+
+let small=document.createElement('small');
+small.textContent=user.blocked?'BLOCKED':'ACTIVE';
+
+info.append(strong,small);
+
+let actions=document.createElement('div');
+actions.className='row';
+
+let toggle=document.createElement('button');
+
+toggle.className='small '+(user.blocked?'success':'danger');
+
+toggle.textContent=user.blocked?'UNBLOCK':'BLOCK';
+
+toggle.onclick=()=>toggleBlock(user.username);
+
+let del=document.createElement('button');
+
+del.className='small secondary';
+
+del.textContent='DELETE';
+
+del.onclick=()=>deleteUser(user.username);
+
+actions.append(toggle,del);
+
+box.append(info,actions);
+
+$('userList').append(box);
+
+});
+
+}
+
+async function addUser(){
+
+let u=$('newUser').value.trim();
+let p=$('newPass').value;
+
+if(u.length<3||p.length<10){
+
+message('userMsg','Username 3+ अक्षर और Password 10+ अक्षर रखें।','error');
+
+return;
+
+}
+
+if(
+u.toLowerCase()===db.admin.username.toLowerCase()||
+db.users.some(x=>x.username.toLowerCase()===u.toLowerCase())
+){
+
+message('userMsg','यह Username पहले से मौजूद है।','error');
+
+return;
+
+}
+
+db.users.push({
+
+username:u,
+
+credential:await makeCredential(p),
+
+blocked:false,
+
+created:new Date().toISOString()
+
+});
+
+writeDB();
+
+logEvent('User created: '+u);
+
+$('newUser').value='';
+$('newPass').value='';
+
+message('userMsg','User Account बना दिया गया।','successbox');
+
+renderAdmin();
+
+}
+
+function toggleBlock(u){
+
+let x=db.users.find(x=>x.username===u);
+
+if(!x)return;
+
+x.blocked=!x.blocked;
+
+writeDB();
+
+logEvent((x.blocked?'Blocked: ':'Unblocked: ')+u);
+
+renderAdmin();
+
+}
+
+function deleteUser(u){
+
+if(!confirm('क्या आप '+u+' को Delete करना चाहते हैं?'))return;
+
+db.users=db.users.filter(x=>x.username!==u);
+
+writeDB();
+
+logEvent('User deleted: '+u);
+
+renderAdmin();
+
+}
+
+function saveSettings(){
+
+db.settings.allowGuest=$('allowGuest').checked;
+
+db.settings.autoLock=Number($('autoLock').value);
+
+writeDB();
+
+logEvent('System settings updated');
+
+message('settingsMsg','Settings Save हो गईं।','successbox');
+
+$('guestBtn').classList.toggle('hidden',!db.settings.allowGuest);
+
+}
+
+async function changeAdminCredentials(){
+
+let old=$('curAdminPass').value;
+
+let p=$('changeAdminPass').value;
+
+let pin=$('changeAdminPin').value;
+
+if(!await verify(old,db.admin.credential)){
+
+message('settingsMsg','Current Password गलत है।','error');
+
+return;
+
+}
+
+if(p.length<10||!/^\d{6,}$/.test(pin)){
+
+message('settingsMsg','नया Password 10+ अक्षर और PIN 6+ अंक का होना चाहिए।','error');
+
+return;
+
+}
+
+db.admin.credential=await makeCredential(p);
+
+db.admin.pinCredential=await makeCredential(pin);
+
+writeDB();
+
+logEvent('Admin credentials changed');
+
+message('settingsMsg','Admin Password और PIN अपडेट हो गए।','successbox');
+
+}
+
+function showRecovery(){
+
+$('recoveryBox').classList.toggle('hidden');
+
+}
+
+async function recoverAdmin(){
+
+let u=$('recUser').value.trim();
+
+let pin=$('recPin').value;
+
+let p=$('recPass').value;
+
+if(
+u!==db.admin.username||
+!await verify(pin,db.admin.pinCredential)
+){
+
+message('recMsg','Username या Recovery PIN गलत है।','error');
+
+return;
+
+}
+
+if(p.length<10){
+
+message('recMsg','नया Password कम से कम 10 अक्षर का होना चाहिए।','error');
+
+return;
+
+}
+
+db.admin.credential=await makeCredential(p);
+
+writeDB();
+
+logEvent('Admin password recovered');
+
+message('recMsg','Password Reset हो गया। अब Login करें।','successbox');
+
+}
+
+function renderLogs(){
+
+$('logs').innerHTML='';
+
+db.logs.forEach(l=>{
+
+let d=document.createElement('div');
+
+d.className='item';
+
+d.textContent=l.at+' — '+l.text;
+
+$('logs').append(d);
+
+});
+
+}
+
+function emergencyLock(){
+
+logEvent('Emergency lock triggered');
+
+logout();
+
+}
+
+function exportBackup(){
+
+let blob=new Blob(
+[JSON.stringify(db,null,2)],
+{type:'application/json'}
+);
+
+let a=document.createElement('a');
+
+a.href=URL.createObjectURL(blob);
+
+a.download='my-assistant-backup.json';
+
+a.click();
+
+URL.revokeObjectURL(a.href);
+
+logEvent('Backup exported');
+
+}
+
+function restoreBackup(e){
+
+let f=e.target.files[0];
+
+if(!f)return;
+
+let r=new FileReader();
+
+r.onload=()=>{
+
+try{
+
+let x=JSON.parse(r.result);
+
+if(!x.admin||!Array.isArray(x.users)||!x.settings)
+throw Error();
+
+if(!confirm('मौजूदा Demo Data Replace होगा। जारी रखें?'))
+return;
+
+db=x;
+
+writeDB();
+
+logEvent('Backup restored');
+
+renderAdmin();
+
+alert('Backup Restore हो गया।');
+
+}catch(err){
+
+alert('Invalid Backup File');
+
+}
+
+};
+
+r.readAsText(f);
+
+}
+
+function addChat(who,text,user=false){
+
+let d=document.createElement('div');
+
+d.className='msg'+(user?' user':'');
+
+d.textContent=who+': '+text;
+
+$('chatLog').append(d);
+
+$('chatLog').scrollTop=$('chatLog').scrollHeight;
+
+}
+
+function sendChat(){
+
+let t=$('chatInput').value.trim();
+
+if(!t)return;
+
+$('chatInput').value='';
+
+addChat('You',t,true);
+
+let low=t.toLowerCase();
+
+let reply='';
+
+if(low.includes('समय')||low.includes('time')){
+
+reply='अभी समय है '+new Date().toLocaleTimeString('hi-IN');
+
+}
+
+else if(low.includes('तारीख')||low.includes('date')){
+
+reply='आज की तारीख है '+new Date().toLocaleDateString('hi-IN');
+
+}
+
+else if(
+low.startsWith('search ')||
+low.startsWith('सर्च ')||
+low.startsWith('खोजो ')
+){
+
+let q=t.replace(/^(search|सर्च|खोजो)\s+/i,'');
+
+reply='Google Search खोल रहा हूँ: '+q;
+
+window.open(
+'https://www.google.com/search?q='+encodeURIComponent(q),
+'_blank',
+'noopener'
+);
+
+}
+
+else if(low==='hello'||low==='hi'||low.includes('नमस्ते')){
+
+reply='नमस्ते '+session.username+'! मैं आपकी क्या मदद कर सकता हूँ?';
+
+}
+
+else if(low.includes('admin')){
+
+reply=session.role==='admin'?
+'आप Admin Mode में हैं।':
+'Admin Controls केवल Admin के लिए उपलब्ध हैं।';
+
+}
+
+else{
+
+reply='यह अभी Demo Assistant है। असली AI जवाबों के लिए Secure Backend और AI API जोड़नी होगी।';
+
+}
+
+addChat('Assistant',reply);
+
+speak(reply);
+
+resetIdle();
+
+}
+
+function speak(t){
+
+if(!('speechSynthesis'in window))return;
+
+speechSynthesis.cancel();
+
+let u=new SpeechSynthesisUtterance(t);
+
+u.lang='hi-IN';
+
+speechSynthesis.speak(u);
+
+}
+
+function stopSpeech(){
+
+if('speechSynthesis'in window)
+speechSynthesis.cancel();
+
+}
+
+function startVoice(){
+
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(!SR){
+
+alert('इस Browser में Speech Recognition उपलब्ध नहीं है।');
+
+return;
+
+}
+
+if(recognition)return;
+
+recognition=new SR();
+
+recognition.lang='hi-IN';
+
+recognition.onresult=e=>{
+
+$('chatInput').value=e.results[0][0].transcript;
+
+sendChat();
+
+};
+
+recognition.onerror=()=>{
+
+recognition=null;
+
+};
+
+recognition.onend=()=>{
+
+recognition=null;
+
+};
+
+recognition.start();
+
+}
+
+function stopVoice(){
+
+if(recognition){
+
+recognition.stop();
+
+recognition=null;
+
+}
+
+}
+
+function clearChat(){
+
+$('chatLog').innerHTML='';
+
+}
+
+function resetIdle(){
+
+clearTimeout(idleTimer);
+
+if(
+session&&
+session.role!=='guest'&&
+db.settings.autoLock>0
+){
+
+idleTimer=setTimeout(()=>{
+
+alert('Inactivity के कारण Session Lock किया गया।');
+
+logout();
+
+},db.settings.autoLock*60000);
+
+}
+
+}
+
+['click','keydown','touchstart'].forEach(ev=>{
+
+document.addEventListener(ev,()=>{
+
+if(session)resetIdle();
+
+},{passive:true});
+
+});
+
+init();
+
+</script>
+
 </body>
 </html>
