@@ -1,295 +1,289 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#020814">
-<title>MY ASSISTANT 2.1</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #020814;
-    color: #00d9ff;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-}
-
-header {
-    padding: 20px;
-    text-align: center;
-    border-bottom: 1px solid #087a9e;
-    box-shadow: 0 0 15px #003c55;
-}
-
-header h1 {
-    letter-spacing: 4px;
-    text-shadow: 0 0 15px #00d9ff;
-}
-
-header p {
-    margin-top: 8px;
-    font-size: 11px;
-    color: #70cfff;
-}
-
-.container {
-    max-width: 900px;
-    margin: auto;
-    padding: 18px;
-}
-
-.core {
-    width: 165px;
-    height: 165px;
-    margin: 25px auto;
-    border: 3px solid #00d9ff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 45px;
-    box-shadow: 0 0 30px #00d9ff,
-                inset 0 0 25px #008cff;
-    animation: glow 2s infinite alternate;
-}
-
-.core.listening {
-    border-color: #00ffae;
-    box-shadow: 0 0 45px #00ffae;
-}
-
-@keyframes glow {
-    from { box-shadow: 0 0 15px #00d9ff; }
-    to {
-        box-shadow: 0 0 45px #008cff,
-                    inset 0 0 30px #008cff;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070d17">
+  <title>MY ASSISTANT 2.2</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #070d17; color: #e6f4ff; padding: 18px 14px 40px; }
+    .header { text-align: center; padding-bottom: 14px; border-bottom: 1px solid #12324a; }
+    .header h1 { color: #19e6ff; font-size: 28px; letter-spacing: 2px; text-shadow: 0 0 14px rgba(25,230,255,.45); }
+    .header p { color: #8faec7; font-size: 11px; letter-spacing: 1.5px; margin-top: 6px; }
+    .orb-wrap { display: flex; flex-direction: column; align-items: center; margin: 26px 0 22px; }
+    .orb {
+      width: 150px; height: 150px; border-radius: 50%; border: 3px solid #19e6ff;
+      background: #081322; box-shadow: 0 0 28px rgba(25,230,255,.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 38px; font-weight: 700; color: #19e6ff; cursor: pointer; transition: .3s;
     }
-}
-
-.status {
-    text-align: center;
-    margin-bottom: 22px;
-    color: #00ffae;
-    font-size: 13px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-}
-
-.card {
-    background: #071a2c;
-    border: 1px solid #087a9e;
-    border-radius: 12px;
-    padding: 17px;
-    text-align: center;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.card:active {
-    background: #103653;
-    box-shadow: 0 0 15px #00d9ff;
-}
-
-.card h3 {
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-.card p {
-    font-size: 11px;
-    color: #9bcddd;
-}
-
-.chat {
-    margin-top: 25px;
-    background: #071a2c;
-    border: 1px solid #087a9e;
-    border-radius: 12px;
-    padding: 15px;
-}
-
-.chat h3 {
-    margin-bottom: 15px;
-}
-
-#messages {
-    height: 210px;
-    overflow-y: auto;
-    color: white;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 15px;
-    overflow-wrap: anywhere;
-}
-
-.message {
-    padding: 7px;
-    margin-bottom: 7px;
-    border-radius: 6px;
-    background: #0b253a;
-}
-
-input, select {
-    background: #020814;
-    color: white;
-    border: 1px solid #00d9ff;
-    border-radius: 8px;
-    padding: 12px;
-}
-
-input {
-    width: 70%;
-}
-
-button {
-    background: #007bff;
-    border: none;
-    color: white;
-    border-radius: 8px;
-    padding: 12px;
-    cursor: pointer;
-    margin: 3px;
-}
-
-button:active {
-    background: #00aaff;
-}
-
-.stop {
-    background: #a51d32;
-}
-
-.stop:active {
-    background: #e63950;
-}
-
-.controls {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-top: 15px;
-}
-
-#moduleInfo {
-    display: none;
-    margin-top: 20px;
-    background: #071a2c;
-    border: 1px solid #00d9ff;
-    border-radius: 12px;
-    padding: 18px;
-    color: white;
-    overflow-wrap: anywhere;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    font-size: 11px;
-    color: #568ca7;
-}
-
-@media(max-width: 400px) {
-    .grid { grid-template-columns: 1fr; }
-    input { width: 65%; }
-}
-</style>
+    .orb.listening {
+      border-color: #00ff88; box-shadow: 0 0 35px rgba(0,255,136,.6);
+      color: #00ff88; animation: pulse 1s infinite alternate;
+    }
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.05); } }
+    .status { margin-top: 12px; font-size: 12px; color: #19e6ff; letter-spacing: 1px; text-align: center; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card {
+      background: #0b192c; border: 1px solid #163a59; border-radius: 14px;
+      padding: 16px; text-align: center; cursor: pointer; transition: .3s;
+    }
+    .card:active { transform: scale(.98); border-color: #19e6ff; }
+    .card h3 { color: #19e6ff; font-size: 15px; margin-bottom: 5px; }
+    .card p { color: #9db7cc; font-size: 11px; }
+    .chat-box { background: #0b192c; border: 1px solid #163a59; border-radius: 14px; padding: 16px; margin-top: 18px; }
+    .chat-box h2 { color: #19e6ff; font-size: 16px; margin-bottom: 12px; }
+    #chatLog { height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .msg { background: #10243d; padding: 10px 12px; border-radius: 10px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+    .msg.user { background: #0f3854; border-left: 3px solid #19e6ff; }
+    .input-row { display: flex; gap: 8px; }
+    input[type="text"] {
+      flex: 1; min-width: 0; background: #07111e; border: 1px solid #1e4b70;
+      border-radius: 10px; padding: 12px; color: #fff; font-size: 15px; outline: none;
+    }
+    button { background: #147efb; color: #fff; border: none; border-radius: 10px; padding: 12px 15px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    button:active { opacity: .75; }
+    .controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .stop-btn { background: #b52c40; }
+    .speak-btn { background: #087f70; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(3,8,15,.9); padding: 20px; z-index: 99; align-items: center; justify-content: center; }
+    .modal-inner { background: #0b192c; border: 1px solid #19e6ff; border-radius: 14px; padding: 18px; width: 100%; max-width: 440px; max-height: 80vh; overflow-y: auto; }
+    .modal-inner h3 { color: #19e6ff; margin-bottom: 12px; }
+    .modal-inner p, .modal-inner li { font-size: 13px; color: #cfe6f7; margin-bottom: 8px; overflow-wrap: anywhere; }
+    .modal-inner ul { padding-left: 20px; }
+    .modal-close { margin-top: 12px; width: 100%; }
+    footer { text-align: center; padding: 25px; font-size: 11px; color: #568ca7; }
+    @media(max-width: 360px) { .cards { grid-template-columns: 1fr; } .input-row button { padding: 10px; } }
+  </style>
 </head>
-
 <body>
-
-<header>
+  <div class="header">
     <h1>MY ASSISTANT</h1>
-    <p>ULTIMATE PERSONAL AI SYSTEM • VERSION 2.1</p>
-</header>
+    <p>ULTIMATE PERSONAL AI SYSTEM • VERSION 2.2</p>
+  </div>
 
-<div class="container">
+  <div class="orb-wrap">
+    <div class="orb" id="aiOrb" role="button" tabindex="0" aria-label="Start voice assistant" onclick="startVoice()" onkeydown="if(event.key==='Enter'||event.key===' ') startVoice()">AI</div>
+    <div class="status" id="statusText">● SYSTEM ONLINE</div>
+  </div>
 
-    <div class="core" id="core">AI</div>
-
-    <div class="status" id="status">
-        ● SYSTEM ONLINE
+  <div class="cards">
+    <div class="card" onclick="openLab('AI BRAIN', 'Text and Voice Command Engine सक्रिय है। Real AI API अगले चरण में जुड़ेगी।')">
+      <h3>🧠 AI BRAIN</h3><p>Intelligent Assistant</p>
     </div>
-
-    <div class="grid">
-
-        <div class="card" onclick="openModule('AI Brain')">
-            <h3>🧠 AI BRAIN</h3>
-            <p>Intelligent Assistant</p>
-        </div>
-
-        <div class="card" onclick="openModule('Cyber Lab')">
-            <h3>🔐 CYBER LAB</h3>
-            <p>Ethical Cybersecurity</p>
-        </div>
-
-        <div class="card" onclick="openModule('Coding Lab')">
-            <h3>💻 CODING LAB</h3>
-            <p>Development Assistant</p>
-        </div>
-
-        <div class="card" onclick="openModule('Memory')">
-            <h3>💾 MEMORY</h3>
-            <p>Personal Memory Bank</p>
-        </div>
-
-        <div class="card" onclick="openModule('Internet')">
-            <h3>🌐 INTERNET</h3>
-            <p>Online Information</p>
-        </div>
-
-        <div class="card" onclick="openModule('Automation')">
-            <h3>⚡ AUTOMATION</h3>
-            <p>Smart Tasks</p>
-        </div>
-
-        <div class="card" onclick="openModule('Plugins')">
-            <h3>🧩 PLUGINS</h3>
-            <p>Custom Skills</p>
-        </div>
-
-        <div class="card" onclick="openModule('Settings')">
-            <h3>⚙️ SETTINGS</h3>
-            <p>Personalization</p>
-        </div>
-
+    <div class="card" onclick="openLab('CYBER LAB', 'Ethical Cybersecurity: Password Safety, 2FA, Phishing Awareness और Authorized Security Audits।')">
+      <h3>🔐 CYBER LAB</h3><p>Ethical Cybersecurity</p>
     </div>
+    <div class="card" onclick="openLab('CODING LAB', 'HTML, CSS, JavaScript, Debugging और Android Development सहायता।')">
+      <h3>💻 CODING LAB</h3><p>Development Assistant</p>
+    </div>
+    <div class="card" onclick="showMemory()">
+      <h3>💾 MEMORY</h3><p>Saved Notes & Facts</p>
+    </div>
+    <div class="card" onclick="openLab('INTERNET', 'Google Search Launcher उपलब्ध है। Real AI Web Search अगले चरण में जुड़ेगा।')">
+      <h3>🌐 INTERNET</h3><p>Online Information</p>
+    </div>
+    <div class="card" onclick="openLab('AUTOMATION', 'Smart Tasks और Android Automation भविष्य के Development Phase में आएँगे।')">
+      <h3>⚡ AUTOMATION</h3><p>Smart Tasks</p>
+    </div>
+    <div class="card" onclick="openLab('PLUGINS', 'Custom Skills और Plugin System की Architecture भविष्य में विकसित होगी।')">
+      <h3>🧩 PLUGINS</h3><p>Custom Skills</p>
+    </div>
+    <div class="card" onclick="toggleLang()">
+      <h3>⚙️ SETTINGS</h3><p id="langLabel">Voice Language: हिंदी</p>
+    </div>
+  </div>
 
-    <div id="moduleInfo"></div>
+  <div class="chat-box">
+    <h2>💬 TALK TO MY ASSISTANT</h2>
+    <div id="chatLog" aria-live="polite">
+      <div class="msg">Assistant: नमस्ते सर! MY ASSISTANT तैयार है।</div>
+    </div>
+    <div class="input-row">
+      <input type="text" id="userInput" placeholder="हिंदी या English में लिखें..." autocomplete="off" onkeydown="if(event.key==='Enter') handleSend()">
+      <button type="button" onclick="handleSend()">SEND</button>
+    </div>
+    <div class="controls">
+      <button type="button" class="speak-btn" onclick="startVoice()">🎙️ SPEAK</button>
+      <button type="button" class="stop-btn" onclick="stopListening()">⏹ STOP LISTENING</button>
+      <button type="button" class="stop-btn" onclick="stopSpeech()">🔇 STOP VOICE</button>
+      <button type="button" onclick="clearChat()">CLEAR CHAT</button>
+    </div>
+  </div>
 
-    <div class="chat">
+  <div class="modal" id="infoModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-inner">
+      <h3 id="modalTitle">LAB</h3>
+      <div id="modalBody"></div>
+      <button type="button" class="modal-close" onclick="closeModal()">बंद करें</button>
+    </div>
+  </div>
 
-        <h3>💬 TALK TO MY ASSISTANT</h3>
+  <footer>MY ASSISTANT 2.2 | PERSONAL AI PROJECT</footer>
 
-        <div id="messages" aria-live="polite">
-            <p class="message">
-                Assistant: नमस्ते सर! MY ASSISTANT तैयार है।
-            </p>
-        </div>
+  <script>
+    let currentLang = "hi-IN";
+    let recognition = null;
+    let isListening = false;
 
-        <input
-            type="text"
-            id="userInput"
-            placeholder="हिंदी या English में लिखें..."
-            autocomplete="off"
-        >
+    const log = document.getElementById("chatLog");
+    const input = document.getElementById("userInput");
+    const status = document.getElementById("statusText");
+    const orb = document.getElementById("aiOrb");
 
-        <button onclick="sendMessage()">SEND</button>
+    function addMessage(sender, text, isUser = false) {
+      const div = document.createElement("div");
+      div.className = "msg" + (isUser ? " user" : "");
+      div.textContent = sender + ": " + text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
 
-        <div class="controls">
+    function getMemories() {
+      try {
+        const data = JSON.parse(localStorage.getItem("my_assistant_mem") || "[]");
+        return Array.isArray(data) ? data : [];
+      } catch (error) {
+        return [];
+      }
+    }
 
-            <button onclick="listen()">🎙️ SPEAK</button>
+    function saveMemory(note) {
+      try {
+        const clean = note.trim();
+        if (!clean) return false;
+        const list = getMemories();
+        list.push(clean);
+        localStorage.setItem("my_assistant_mem", JSON.stringify(list));
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
 
-            <button class="
-                
+    function generateReply(raw) {
+      const text = raw.trim();
+      const low = text.toLowerCase();
+
+      if (low.startsWith("याद रखो") || low.startsWith("remember")) {
+        const fact = text.replace(/^(याद रखो|remember)\s*/i, "").trim();
+        if (fact && saveMemory(fact)) return "ठीक है सर, मैंने याद रख लिया: " + fact;
+        return "कृपया बताएं कि क्या याद रखना है।";
+      }
+      if (low.includes("मेमोरी") || low.includes("memory")) {
+        const mems = getMemories();
+        return mems.length ? "सेव की गई बातें: " + mems.join(" | ") : "मेमोरी अभी खाली है।";
+      }
+      if (low.includes("समय") || low.includes("time")) {
+        return "अभी समय है " + new Date().toLocaleTimeString("hi-IN");
+      }
+      if (low.includes("तारीख") || low.includes("date")) {
+        return "आज की तारीख है " + new Date().toLocaleDateString("hi-IN");
+      }
+      if (low.startsWith("search ") || low.startsWith("सर्च ") || low.startsWith("खोजो ")) {
+        const q = text.replace(/^(search|सर्च|खोजो)\s+/i, "").trim();
+        if (q) {
+          window.open("https://www.google.com/search?q=" + encodeURIComponent(q), "_blank", "noopener");
+          return "Google पर '" + q + "' खोल रहा हूँ।";
+        }
+      }
+      if (low === "hi" || low === "hello" || low.includes("नमस्ते")) {
+        return "नमस्ते सर! MY ASSISTANT 2.2 तैयार है।";
+      }
+      return "आपने कहा: '" + text + "'।";
+    }
+
+    function handleSend() {
+      const val = input.value.trim();
+      if (!val) return;
+      addMessage("You", val, true);
+      input.value = "";
+      const reply = generateReply(val);
+      addMessage("Assistant", reply, false);
+      speakText(reply);
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = currentLang;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function startVoice() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        status.textContent = "● VOICE NOT SUPPORTED";
+        return;
+      }
+      if (isListening && recognition) return;
+
+      recognition = new SpeechRec();
+      recognition.lang = currentLang;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        isListening = true;
+        status.textContent = "● LISTENING...";
+        orb.classList.add("listening");
+      };
+      recognition.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        input.value = spoken;
+        handleSend();
+      };
+      recognition.onerror = (e) => {
+        status.textContent = "● MIC ERROR: " + e.error;
+      };
+      recognition.onend = () => {
+        isListening = false;
+        status.textContent = "● SYSTEM ONLINE";
+        orb.classList.remove("listening");
+      };
+      recognition.start();
+    }
+
+    function stopListening() {
+      if (recognition && isListening) recognition.stop();
+      isListening = false;
+      orb.classList.remove("listening");
+      status.textContent = "● SYSTEM ONLINE";
+    }
+
+    function clearChat() {
+      log.innerHTML = '<div class="msg">Assistant: चैट साफ़ कर दी गई है।</div>';
+    }
+
+    function openLab(title, desc) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = "<p>" + desc + "</p>";
+      document.getElementById("infoModal").style.display = "flex";
+    }
+
+    function showMemory() {
+      const mems = getMemories();
+      document.getElementById("modalTitle").textContent = "💾 SAVED MEMORY";
+      document.getElementById("modalBody").innerHTML = mems.length
+        ? "<ul>" + mems.map(m => "<li>" + m.replace(/</g, "&lt;") + "</li>").join("") + "</ul>"
+        : "<p>अभी कोई मेमोरी सेव नहीं है। 'याद रखो ...' लिखें।</p>";
+      document.getElementById("infoModal").style.display = "flex";
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === "hi-IN" ? "en-IN" : "hi-IN";
+      document.getElementById("langLabel").textContent =
+        "Voice Language: " + (currentLang === "hi-IN" ? "हिंदी" : "English");
+    }
+
+    function closeModal() {
+      document.getElementById("infoModal").style.display = "none";
+    }
+  </script>
+</body>
+</html>
